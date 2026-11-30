@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Кухня по ТТК</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{--bg:#eef1f4;--paper:#fbfcfd;--paper2:#e9eef2;--ink:#1c2733;--muted:#5b6978;--line:#cdd6de;--accent:#d9480f;--accent-ink:#fff;--tint:#fdeee6;--ok:#1f7a4d;--warn:#9a5b00;--bad:#b3261e;
+--f-display:'Unbounded','Arial Black',system-ui,sans-serif;--f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#111a23;--paper:#18232f;--paper2:#213040;--ink:#e8edf2;--muted:#9aa8b6;--line:#2f3f50;--accent:#ff7a3d;--accent-ink:#1a0e06;--tint:#2c2019;--ok:#4cc38a;--warn:#f2b04c;--bad:#ff7b72;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding:20px 16px 40px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--f-display);font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(26px,6vw,40px)}h2{font-size:clamp(20px,4.5vw,28px)}p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);font-weight:500}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.ghost{background:transparent}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.hero{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.modes .btn{text-align:left;display:flex;flex-direction:column;gap:2px;padding:12px 16px}
+.modes .btn b{font-family:var(--f-display);font-weight:500;font-size:14px}
+.modes .btn span{color:var(--muted);font-size:13px}
+.block{display:flex;flex-direction:column;gap:8px}
+.menu{display:flex;flex-wrap:wrap;gap:6px}
+.menu span{border:1px solid var(--line);border-radius:4px;padding:2px 8px;background:var(--paper);font-size:13px}
+.ticket{background:var(--paper);border:1px solid var(--line);border-top:4px dashed var(--accent);border-radius:0 0 8px 8px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ticket .meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ticket .name{font-family:var(--f-display);font-weight:700;font-size:clamp(20px,5vw,28px);overflow-wrap:anywhere}
+.prog{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.ttkcard{border:1.5px dashed var(--accent);border-radius:8px;padding:12px 16px;background:var(--tint);display:grid;gap:6px}
+.ttkcard ol{margin:0;padding-left:20px}
+.build{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:20px;min-width:0}
+.step{display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.build{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+.stat{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.stat b{font-family:var(--f-mono);font-weight:500;text-align:right}
+.verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.pct{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,10vw,64px);line-height:1}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.st{font-weight:600;white-space:nowrap}
+.s-ok{color:var(--ok)}.s-bad,.s-extra{color:var(--bad)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.meter{grid-column:1/-1;height:6px;border-radius:3px;background:var(--paper2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.meter.big{height:10px;border-radius:5px}
+textarea{font-family:var(--f-mono);font-size:13px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:8px 12px;width:100%;resize:vertical}
+.opts{display:flex;flex-direction:column;gap:10px}
+.btn.opt{text-align:left;display:grid;grid-template-columns:28px minmax(0,1fr) 24px;gap:10px;align-items:center;min-height:52px;padding:10px 14px;overflow-wrap:anywhere}
+.opt .ltr{font-family:var(--f-mono);font-weight:500;color:var(--muted)}
+.opt .mark{font-weight:700;text-align:right}
+.opt.right{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.opt.right .mark{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}.opt.wrong .mark{color:var(--bad)}
+.prog-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.foot{font-size:13px;color:var(--muted);max-width:640px}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<script>
+const L = s => s.split('; ');
+const D = (sec, id, name, ing, steps, garn, f) => ({ sec, id, name, ing: L(ing), steps: steps ? steps.split(' | ') : null, garn: garn ? L(garn) : null, f: f || [] });
+const SEC = { g812: 'Город 812: с технологией', plCold: 'Пуси-Лебеди: закуски и салаты', plSoup: 'Пуси-Лебеди: супы', plHot: 'Пуси-Лебеди: горячее', plPizza: 'Пуси-Лебеди: пицца и хлеб', plSpec: 'Пуси-Лебеди: спецпредложение', sh: 'Шмуси: блюда и п/ф', jRoll: 'Суши: роллы', jBaked: 'Суши: запечённые и открытые роллы', jPoke: 'Суши: поке, том ям, темпура', jSauce: 'Суши: соусы и заготовки' };
+
+const RECIPES = [
+  /* ГОРОД 812: состав, технология и подача взяты из листов «ХЦ подсказки» и «Гц подсказки» */
+  D('g812', 'g-tartar', 'Тартар из говядины с каперсами и трюфельным муссом', 'Говядина (вырезка из лопатки); Каперсы; Лук красный; Горчица зерновая; Заправка для греческого; Желток; Сыр трюфельный',
+    'Говядину нарезать мелким кубиком | Смешать с каперсами и красным луком мелким кубиком | Добавить зерновую горчицу, заправку для греческого и желток, тщательно перемешать | Выложить тонким слоем на овальную среднюю тарелку | Отсадить из кондитерского мешка капли трюфельного сыра | Украсить зелёным маслом и грессини',
+    'Зелёное масло; Грессини'),
+  D('g812', 'g-antipasti', 'Антипасти из мясных деликатесов с сырами', 'Пепперони; Мортаделла; Ростбиф; Горгонзола / дорблю; Чечил; Моцарелла в рассоле; Мёд',
+    'Выложить пепперони по кругу | Мортаделлу и ростбиф свернуть произвольно | Горгонзолу и чечил порвать длинными полосками, моцареллу нарезать чесночком | Мёд поставить в центр в соуснике | Украсить маслинами, грецким орехом, орегано и рукколой',
+    'Маслины; Грецкий орех; Орегано; Руккола'),
+  D('g812', 'g-frmozz', 'Жареная моцарелла с ягодным конфитюром', 'Моцарелла в рассоле; Мука; Льезон; Сухари панко; Микс салата; Заправка для греческого; Ягодный соус',
+    'Шарик моцареллы нарезать на 6 частей, взять 4 куска | Обвалять в муке | Окунуть в льезон | Запанировать в сухарях панко | Обжарить во фритюре до золотистого цвета | Выложить на заправленный микс салата, ягодный соус подать отдельно в соуснике', null),
+  D('g812', 'g-greek', 'Греческий с фетой и маслинами', 'Перец болгарский; Томаты; Огурцы; Маслины; Микс салата; Заправка для греческого; Фета; Фокачча с песто',
+    'Перец, томаты и огурцы нарезать крупным кубиком | Смешать с маслинами и микс-салатом | Заправить греческой заправкой | Выложить горкой в тарелку | Положить два слайса феты и полить их заправкой | Посыпать орегано, украсить кольцами красного лука и микрозеленью гороха',
+    'Орегано; Красный лук кольцами; Микрозелень горох',
+    [['Каким кубиком режем овощи на греческий?', '1,5 × 1,5 см', '0,5 × 0,5 см', '3 × 3 см'], ['Как режем фокаччу с песто?', 'Ромбиками 3 × 3 см', 'Кубиком 1,5 × 1,5 см', 'Полосками по 5 см']]),
+  D('g812', 'g-nicoise', 'Нисуаз со спинкой тунца, зелёной фасолью и яйцом', 'Картофель бейби; Фасоль зелёная; Заправка медово-горчичная; Микс салата; Томаты; Лук красный; Маслины; Тунец маринованный; Яйцо куриное',
+    'Картофель бейби обжарить на сковороде | Добавить размороженную фасоль и медово-горчичную заправку, колеровать до золотистого цвета | В миске смешать микс салата, томаты, красный лук и маслины, заправить | Добавить зажарку картофеля с фасолью и аккуратно перемешать | Выложить горкой | Украсить ломтиками тунца и разрезанным яйцом, тунец полить заправкой', null,
+    [['Сколько маринуется тунец?', '2 часа', '6 часов', '30 минут'], ['Какой толщины слайсы тунца?', '3 мм', '1 см', '5 см'], ['До какого состояния опаляем тунец горелкой?', 'Со всех сторон до коричневого цвета', 'Только с одной стороны', 'До полной готовности внутри']]),
+  D('g812', 'g-duck', 'Салат с ломтиками утиной грудки и печёной тыквой', 'Тыква печёная; Томаты; Микс салата; Апельсин (сегменты); Заправка медово-горчичная; Апельсиновый сок; Утиная грудка',
+    'Смешать тыкву с томатами, микс-салатом и сегментами апельсина | Заправить медово-горчичной заправкой с апельсиновым соком | Выложить в тарелку | Сверху разложить тонкие ломтики утиного филе | Сбрызнуть ломтики заправкой | Украсить микрозеленью щавеля',
+    'Микрозелень щавель',
+    [['Режим су-вид для утиной грудки?', '58 °C, 4 часа', '58 °C, 2 часа', '65 °C, 4 часа'], ['Как запекаем тыкву кубиком 2 × 2 см?', '200 °C, 8 минут', '180 °C, 20 минут', '160 °C, 8 минут'], ['Сколько маринуется утиная грудка?', '6 часов', '2 часа', '30 минут']]),
+  D('g812', 'g-rbsalad', 'Салат с ростбифом и картофелем стоун в ореховом соусе', 'Картофель бейби; Лук красный; Ореховый соус; Куриный бульон; Ростбиф; Микс салата; Томаты; Заправка для греческого',
+    'Обжарить картофель на сковороде с красным луком перьями | Полить ореховым соусом и карамелизовать | Добавить куриный бульон и снять с огня | Добавить ростбиф и перемешать | В миске смешать микс салата с томатами, заправить и выложить в тарелку | Сверху выложить ростбиф с картофелем и соусом | Украсить дорблю и микрозеленью гороха',
+    'Горгонзола / дорблю; Микрозелень горох',
+    [['Режим су-вид для ростбифа?', '58 °C, 2 часа', '58 °C, 4 часа', '65 °C, 2 часа'], ['Сколько маринуется ростбиф?', '6 часов', '2 часа', '12 часов']]),
+  D('g812', 'g-broth', 'Куриный бульон с яйцом и лапшой (консоме)', 'Куриный бульон; Лапша роллтон отварная; Яйцо куриное; Соевый соус; Демиглас',
+    'Прогреть куриный бульон с отварной лапшой | Добавить яйцо-пятиминутку, соевый соус и демиглас | Украсить зелёным маслом и тонко нарезанным куриным филе су-вид',
+    'Зелёное масло; Курица су-вид'),
+  D('g812', 'g-okroshka', 'Окрошка с мортаделлой на кефире или квасе', 'Картофель; Огурцы; Мортаделла; Редис; Квас или кефир для окрошки; Яйцо куриное',
+    'Картофель, огурцы и мортаделлу нарезать кубиком, редис соломкой | Выложить на дно тарелки | Залить квасом или кефиром для окрошки | Украсить рубленой зеленью и половинкой яйца-пятиминутки',
+    'Рубленая зелень'),
+  D('g812', 'g-coldborsch', 'Холодный борщ с ростбифом', 'Свёкла отварная; Огурцы; Ростбиф; Яйцо куриное; Вода для холодного борща',
+    'Выложить в тарелку свёклу с огурцом и ростбиф соломкой | Добавить половинку яйца-пятиминутки | Залить водой для холодного борща | Украсить рубленой зеленью',
+    'Рубленая зелень'),
+  D('g812', 'g-pumpkin', 'Крем-суп из тыквы с грессини и горгонзолой', 'Крем-суп тыквенный (основа)',
+    'Прогреть основу для крем-супа | Вылить в тарелку | Оформить печёной тыквой, горгонзолой, грессини и зелёным маслом',
+    'Тыква печёная; Горгонзола / дорблю; Грессини; Зелёное масло'),
+  D('g812', 'g-carbonara', 'Спагетти карбонара в римском стиле', 'Перец чёрный; Бекон; Куриный бульон; Паста отварная; Сливки; Желток; Пармезан; Оливковое масло',
+    'На сухую сковороду высыпать перец из мельницы и прогреть | Выложить бекон на перец, снизить нагрев и вытопить жир | Залить куриным бульоном и добавить отварную пасту | Проварить до загущения бульона | Добавить сливки и снять с огня | Добавить желток и пармезан, тщательно перемешать, слегка подсолить | Выложить гнездом, посыпать пармезаном, сбрызнуть оливковым маслом и посыпать перцем', null,
+    [['Сколько провариваем пасту в бульоне?', '2–3 минуты', '5–7 минут', '10 минут'], ['Когда добавляем желток?', 'После сливок, сняв с огня', 'Вместе с бульоном', 'Во время кипения сливок']]),
+  D('g812', 'g-alfredo', 'Спагетти «Альфредо» с курицей и грибами', 'Перец болгарский; Лук красный; Шампиньоны; Куриная грудка; Чесночное масло; Соевый соус; Ворчестер; Демиглас; Куриный бульон; Паста отварная; Сливки',
+    'Обжарить болгарский перец и красный лук соломкой, шампиньоны чесночком, куриную грудку соломкой | Добавить чесночное масло, соевый соус, ворчестер и демиглас, карамелизовать | Добавить куриный бульон и отварную пасту | Проварить до загущения бульона | Добавить сливки и проварить ещё | Выложить гнездом в тарелку | Украсить вялеными томатами и рукколой, посыпать пармезаном',
+    'Вяленые томаты; Руккола; Пармезан',
+    [['Сколько провариваем после добавления сливок?', '1 минуту', '5 минут', '10 минут']]),
+  D('g812', 'g-pollock', 'Дальневосточный минтай под соусом беарнез с картофельным пюре', 'Минтай; Соль; Перец чёрный; Льезон; Картофельное пюре; Соус беарнез',
+    'Минтай аккуратно разобрать на крупные куски филе | Замариновать солью и перцем | Окунуть в густой льезон | Обжарить на сковороде до золотистой корочки | Выложить на тарелку пюре тремя кнелями | Между кнелями положить рыбу, пюре полить соусом беарнез | Украсить чёрной икрой, микрозеленью шпината и зелёным маслом',
+    'Икра чёрная (имитация); Микрозелень шпинат; Зелёное масло'),
+  D('g812', 'g-saute', 'Соте с морепродуктами в средиземноморском соусе', 'Минтай; Креветки тигровые; Кальмар; Мидии; Брокколи; Чесночное масло; Сливочное масло; Соус для пиццы; Маслины; Петрушка',
+    'Обжарить на сковороде минтай, креветки, кальмар, мидии и брокколи | Добавить чесночное и сливочное масло | Добавить соус для пиццы, маслины и рубленую петрушку | Протушить | Выложить в сковородку для подачи | Украсить лимоном, зелёным маслом и грессини',
+    'Лимон; Зелёное масло; Грессини',
+    [['Сколько тушим соте после добавления соуса?', '2–3 минуты', '10 минут', '30 секунд']]),
+  D('g812', 'g-pepper', 'Перечный соус (п/ф)', 'Лук красный; Перец дроблёный; Красное вино; Демиглас; Сливки',
+    'Обжарить красный лук кубиком | Добавить много дроблёного перца и обжарить | Добавить красное вино и выпарить | Добавить демиглас и проварить | Добавить сливки и дать настояться', null,
+    [['Сколько выпариваем красное вино?', '3 минуты', '10 минут', '30 секунд'], ['Сколько провариваем соус после демигласа?', '5 минут', '1 минуту', '15 минут']]),
+
+  /* ПУСИ-ЛЕБЕДИ: «Вкусная книга», октябрь 2026 — только состав */
+  D('plCold', 'p-vitello', 'Вителло тоннато из ростбифа', 'Ростбиф; Соус вителло тоннато; Тесто для пиццы; Каперсы'),
+  D('plCold', 'p-tuno', 'Туно тоннато из опалённого тунца', 'Тунец маринованный; Соус вителло тоннато; Тесто для пиццы; Каперсы'),
+  D('plCold', 'p-antipasti', 'Антипасти ассорти', 'Пепперони; Ростбиф; Моцарелла в рассоле; Маслины; Шпинат молодой; Тесто для пиццы; Мёд; Грецкий орех; Вяленые томаты'),
+  D('plCold', 'p-grenki', 'Гренки с сырным соусом', 'Хлеб бородинский / дарницкий; Соус сырный; Пармезан; Чесночное масло; Халапеньо; Зелень'),
+  D('plCold', 'p-popcorn', 'Попкорн из креветок с айоли и карамелизованной тыквой', 'Креветки тигровые; Льезон; Крахмал; Соус сладкий чили; Тыква печёная; Сыр сливочный; Пюре из тыквы; Томаты; Шпинат молодой'),
+  D('plCold', 'p-frmozz', 'Жареная моцарелла', 'Моцарелла в рассоле; Льезон; Сухари панировочные; Микс салата; Заправка для греческого; Ягодный соус'),
+  D('plCold', 'p-olivier', 'Оливье с ростбифом и красной икрой', 'Оливье заготовка; Яйцо куриное; Соус айоли; Икра красная (имитация); Курица су-вид; Ростбиф'),
+  D('plCold', 'p-caesar-s', 'Цезарь с креветками', 'Микс салата; Сухари на цезарь; Пармезан; Соус цезарь; Креветки тигровые; Томаты'),
+  D('plCold', 'p-caesar-c', 'Цезарь с цыплёнком су-вид', 'Микс салата; Сухари на цезарь; Пармезан; Соус цезарь; Курица су-вид; Томаты'),
+  D('plCold', 'p-greek', 'Греческий салат', 'Фета; Перец болгарский; Огурцы; Томаты; Маслины; Микс салата; Лук красный; Заправка для греческого; Фокачча с песто'),
+  D('plCold', 'p-nicoise', 'Нисуаз', 'Тунец маринованный; Картофель бейби; Микс салата; Томаты; Лук красный; Яйцо куриное; Заправка медово-горчичная; Анчоусы'),
+  D('plCold', 'p-eggplant', 'Салат с хрустящими баклажанами', 'Баклажан; Крахмал; Соус сладкий чили; Микс салата; Томаты; Сыр сливочный; Кинза; Кунжут'),
+
+  D('plSoup', 'p-broth', 'Куриный бульон с яичной лапшой и овощами', 'Куриный бульон; Яичная лапша; Курица су-вид; Морковь; Соевый соус; Демиглас'),
+  D('plSoup', 'p-borsch', 'Борщ с телячьими щёчками и пампушками', 'Борщ (основа); Куриный бульон; Говяжьи щёки томлёные; Чеснок; Зелень; Сметана; Ягоды с/м; Пампушка с сыром'),
+  D('plSoup', 'p-pumpkin', 'Крем-суп из тыквы на кокосовом молоке с дорблю', 'Крем-суп тыквенный (основа); Горгонзола / дорблю; Тыква печёная; Тесто для пиццы'),
+  D('plSoup', 'p-ukha', 'Уха по-фински с форелью', 'Куриный бульон; Картофель; Лук репчатый; Морковь; Хондаши; Форель; Минтай; Сливки; Зелень'),
+  D('plSoup', 'p-tomyam-c', 'Том ям с курицей', 'Куриный бульон; Кокосовое молоко; Паста том ям; Шампиньоны; Томаты; Рис отварной; Курица су-вид; Сок лайма; Лайм; Перец чили'),
+
+  D('plHot', 'p-cutlets', 'Куриные котлеты с картофельным пюре и ореховым соусом', 'Куриные котлеты; Картофельное пюре; Ореховый соус'),
+  D('plHot', 'p-stroganoff', 'Бефстроганов с картофельным пюре и ростбифом', 'Ростбиф; Картофельное пюре; Шампиньоны; Лук репчатый; Куриный бульон; Сливки; Огурцы маринованные; Зелень'),
+  D('plHot', 'p-ravioli', 'Равиоли с тыквой и соусом наполи', 'Равиоли с тыквой; Соус наполи; Куриный бульон; Шпинат молодой; Петрушка; Зелёное масло; Пармезан; Кедровый орех'),
+  D('plHot', 'p-beefsteak', 'Бифштекс из говядины с молодым картофелем и перечным соусом', 'Фарш говяжий для бифштекса; Яйцо куриное; Картофель бейби; Перечный соус; Лук карамелизированный; Моцарелла для пиццы'),
+  D('plHot', 'p-fettuccine', 'Фетучини с креветками', 'Паста отварная; Креветки тигровые; Брокколи; Зелень; Сливки; Шпинат молодой; Икра красная (имитация); Чеснок; Соус рыбный; Куриный бульон'),
+  D('plHot', 'p-carbonara', 'Карбонара в римском стиле', 'Бекон; Куриный бульон; Сливки; Пармезан; Паста отварная; Желток'),
+  D('plHot', 'p-pollock', 'Дальневосточный минтай', 'Минтай; Льезон; Картофельное пюре; Соус беарнез; Икра чёрная (имитация)'),
+  D('plHot', 'p-skillet', 'Куриная сковородка', 'Куриное бедро; Картофель бейби; Перец болгарский; Соус наполи; Лук красный; Кабачки / цукини; Зелень; Соус сладкий чили; Перец чили; Лук фри'),
+  D('plHot', 'p-broccoli', 'Брокколи с креветками под сырным соусом', 'Креветки тигровые; Брокколи; Соус бешамель; Моцарелла для пиццы; Зелень; Тесто для пиццы; Чеснок'),
+
+  D('plPizza', 'p-pz-caesar', 'Пицца цезарь с цыплёнком су-вид', 'Тесто для пиццы; Соус бешамель; Моцарелла для пиццы; Микс салата; Курица су-вид; Томаты; Пармезан; Соус цезарь'),
+  D('plPizza', 'p-pz-pepperoni', 'Пицца пепперони', 'Тесто для пиццы; Моцарелла для пиццы; Пепперони; Соус наполи; Халапеньо'),
+  D('plPizza', 'p-pz-gorg', 'Пицца горгонзола', 'Тесто для пиццы; Моцарелла для пиццы; Груша; Соус бешамель; Горгонзола / дорблю; Мёд'),
+  D('plPizza', 'p-bread', 'Хлебная корзина', 'Чиабатта; Тесто для пиццы; Сливочное масло; Лук фри'),
+  D('plPizza', 'p-pz-marg', 'Маргарита', 'Тесто для пиццы; Соус наполи; Моцарелла для пиццы; Томаты; Моцарелла в рассоле; Соус песто'),
+  D('plPizza', 'p-foc-cheese', 'Фокачча сырная', 'Тесто для пиццы; Соус песто; Пармезан'),
+  D('plPizza', 'p-foc-pesto', 'Фокачча с песто', 'Тесто для пиццы; Соус песто; Пармезан'),
+
+  D('plSpec', 'p-burger', 'Бургер с бифштексом', 'Булочка бриошь; Фарш говяжий для бифштекса; Соус BBQ; Моцарелла; Томаты; Огурцы; Лук красный; Картофель фри; Айсберг; Сливочное масло'),
+  D('plSpec', 'p-pz-trout', 'Пицца с форелью шеф-посола и трюфельным муссом', 'Тесто для пиццы; Соус бешамель; Моцарелла для пиццы; Форель слабосолёная; Сыр трюфельный; Руккола'),
+  D('plSpec', 'p-pz-rb', 'Пицца с ростбифом', 'Тесто для пиццы; Соус наполи; Моцарелла для пиццы; Ростбиф; Соус вителло тоннато'),
+  D('plSpec', 'p-frutti', 'Салат фрутти-ди-маре с кальмаром и креветкой', 'Микс салата; Кабачки / цукини маринованные; Кальмар; Креветки тигровые; Томаты; Соус манго-чили; Соус айоли'),
+  D('plSpec', 'p-trout', 'Стейк из форели', 'Форель филе на коже; Мисо соус; Брокколи; Соус шпинатный'),
+  D('plSpec', 'p-tomyam-s', 'Том ям с морепродуктами', 'Куриный бульон; Кокосовое молоко; Паста том ям; Шампиньоны; Томаты; Рис отварной; Креветки тигровые; Кальмар; Сок лайма; Лайм'),
+  D('plSpec', 'p-cheeks', 'Телячьи щёки томлёные', 'Говяжьи щёки томлёные; Картофельное пюре; Соус шпинатный; Битые огурцы; Куриный бульон; Демиглас; Шпинат молодой; Лук фри'),
+  D('plSpec', 'p-rbsalad', 'Салат с ростбифом и молодым картофелем в ореховом соусе', 'Микс салата; Ростбиф; Ореховый соус; Картофель бейби; Горгонзола / дорблю; Кабачки / цукини маринованные; Лук красный; Заправка для греческого'),
+
+  /* ШМУСИ: «ТТК ШМУСИ БЛЮДА НЬЮ» — только состав */
+  D('sh', 's-bbq', 'Бифштекс с копчёным BBQ', 'Бифштекс п/ф; Копчёный BBQ п/ф; Картофель бейби; Перечный соус; Лук кранч; Петрушка; Жидкий дым; Перец чёрный'),
+  D('sh', 's-sudak', 'Судак по-сицилийски', 'Судак; Масло растительное; Соль; Соус для пиццы; Картофельное пюре; Петрушка'),
+  D('sh', 's-trout', 'Форель с опалённым брокколи', 'Форель филе на коже; Масло растительное; Соль; Брокколи; Соус тимьян; Зелёное масло; Сливочное масло'),
+  D('sh', 's-pelmeni', 'Пельмени с жу', 'Пельмени; Демиглас; Вода; Сливочное масло; Шпинат молодой; Куриный бульон; Зелёное масло; Сметана'),
+  D('sh', 's-liver', 'Печень по-милански', 'Печень говяжья; Масло растительное; Соль; Мука; Сливочное масло; Картофельное пюре; Петрушка; Паприка; Куриный бульон'),
+  D('sh', 's-cacio', 'Качо э пепе', 'Паста отварная; 5 перцев; Сливочное масло; Куриный бульон; Пармезан; Соль'),
+  D('sh', 's-ravioli', 'Равиоли тыква', 'Равиоли с тыквой; Крем-суп тыквенный (основа); Сливочное масло; Соль; Зелёное масло; Груша'),
+  D('sh', 's-batat', 'Батат фри с трюфельным айоли', 'Батат фри; Трюфельный айоли; Соль'),
+  D('sh', 's-pf-bbq', 'Копчёный BBQ (п/ф)', 'Соус BBQ; Сливочное масло; Куриный бульон; Сахар'),
+  D('sh', 's-pf-thyme', 'Соус тимьян (п/ф)', 'Тимьян; Сливки; Сливочное масло; Хондаши'),
+  D('sh', 's-pf-aioli', 'Трюфельный айоли (п/ф)', 'Майонез; Трюфельная паста; Соевый соус'),
+
+  /* СУШИ: файл с листами «Роллы», «Поке», «Супы», «Соуса» — только состав */
+  D('jRoll', 'j-avocado', 'Ролл с авокадо', 'Рис для суши; Нори; Авокадо; Кунжут белый; Имбирь маринованный; Васаби'),
+  D('jRoll', 'j-phila-tuna', 'Филадельфия с опалённым тунцом', 'Рис для суши; Нори; Сыр сливочный; Авокадо; Тунец; Майонез японский; Лук шнитт; Соус острый унаги; Икра масаго красная'),
+  D('jRoll', 'j-phila-crab', 'Филадельфия с крабом', 'Рис для суши; Сыр сливочный; Мясо краба; Авокадо; Нори; Лосось; Икра красная (имитация); Соус терияки; Кунжут белый; Майонез японский'),
+  D('jRoll', 'j-eel-cream', 'Ролл «Сливочный угорь»', 'Нори; Рис для суши; Сыр сливочный унаги; Авокадо; Огурцы; Угорь копчёный; Кунжут микс; Перец шичими; Лук шнитт; Сливочное масло; Соус шрирача; Соус унаги; Картофель пай'),
+  D('jRoll', 'j-shrimp', 'Ролл с креветкой', 'Нори; Рис для суши; Кунжут микс; Сыр сливочный; Огурцы; Авокадо; Креветки; Соус юдзу чили; Перец шичими; Лук шнитт; Майонез'),
+  D('jRoll', 'j-cali-salmon', 'Калифорния с лососем', 'Нори; Рис для суши; Кунжут белый; Икра масаго красная; Спайси соус; Лосось; Огурцы; Авокадо'),
+  D('jRoll', 'j-cali-crab', 'Калифорния с крабом', 'Нори; Рис для суши; Мясо краба; Спайси соус; Авокадо; Икра масаго оранжевая'),
+  D('jRoll', 'j-phila-salmon', 'Филадельфия с лососем', 'Нори; Рис для суши; Сыр сливочный; Авокадо; Огурцы; Лосось'),
+  D('jRoll', 'j-phila-trout', 'Филадельфия с форелью', 'Нори; Рис для суши; Сыр сливочный; Огурцы; Форель'),
+  D('jRoll', 'j-phila-eel', 'Филадельфия с угрём', 'Нори; Рис для суши; Сыр сливочный; Авокадо; Угорь копчёный; Соус унаги; Кунжут белый'),
+  D('jRoll', 'j-strawberry', 'Ролл с авокадо, клубникой и угрём', 'Рис для суши; Нори; Сыр сливочный; Угорь жареный; Клубника; Соус унаги; Меш из авокадо; Авокадо; Нити чили'),
+  D('jRoll', 'j-signature', 'Фирменный ролл', 'Рис для суши; Нори; Спайси соус; Мясо краба; Тунец; Лосось; Креветки; Кляр; Мука; Тобико чёрная; Поталь золотая; Соус манго; Соус терияки'),
+  D('jRoll', 'j-shrimp-yuzu', 'Ролл с креветками юдзу', 'Нори; Рис для суши; Кунжут белый; Сыр сливочный; Огурцы; Авокадо; Креветки; Соус юдзу чили; Соус острый унаги; Лук шнитт'),
+
+  D('jBaked', 'j-bk-scallop', 'Запечённый ролл с гребешком', 'Рис для суши; Нори; Сыр сливочный; Авокадо; Огурцы; Кунжут белый; Гребешок; Соус для запекания (яки); Соус острый унаги; Перец шичими; Лук шнитт'),
+  D('jBaked', 'j-bk-salmon', 'Запечённый ролл с лососем', 'Рис для суши; Нори; Сыр сливочный; Огурцы; Лосось; Соус для запекания (яки); Кунжут белый; Соус острый унаги; Лук шнитт; Икра масаго оранжевая'),
+  D('jBaked', 'j-bk-shrimp', 'Запечённый ролл с креветками', 'Рис для суши; Нори; Сыр сливочный; Авокадо; Огурцы; Соус острый унаги; Лук шнитт; Перец шичими; Креветки; Соус для запекания (яки)'),
+  D('jBaked', 'j-op-eel', 'Открытый ролл с угрём', 'Нори; Рис для суши; Угорь жареный; Спайси соус; Кунжут микс; Соус унаги; Лук шнитт'),
+  D('jBaked', 'j-op-tuna', 'Открытый ролл с тунцом', 'Нори; Рис для суши; Тунец; Спайси соус; Кунжут микс; Лук шнитт; Перец шичими'),
+  D('jBaked', 'j-op-salmon', 'Открытый ролл с лососем', 'Нори; Рис для суши; Лосось; Спайси соус; Перец шичими; Лук шнитт'),
+
+  D('jPoke', 'j-poke-eel', 'Поке угорь', 'Рис для суши; Авокадо; Водоросли чука; Угорь; Огурцы; Бобы эдамаме; Соус унаги; Соус юдзу чили; Кунжут микс; Лук шнитт; Перец шичими; Нори'),
+  D('jPoke', 'j-poke-salmon', 'Поке с лососем', 'Рис для суши; Лосось; Бобы эдамаме; Авокадо; Икра масаго оранжевая; Лук шнитт; Нори; Водоросли чука; Перец шичими; Кунжут микс; Соус юдзу чили'),
+  D('jPoke', 'j-poke-tuna', 'Поке тунец', 'Рис для суши; Тунец; Бобы эдамаме; Имбирь маринованный; Такуан (редька маринованная); Авокадо; Нори; Лук шнитт; Кунжут микс; Соус понзу; Соус юдзу чили; Перец шичими'),
+  D('jPoke', 'j-tomyam', 'Том ям классический (порция)', 'Бульон том ям; Мидии в ракушке; Кальмар; Креветки; Томаты черри; Лапша рисовая (фунчоза); Вешенки жареные'),
+  D('jPoke', 'j-tomyam-base', 'Том ям классический (база)', 'Куриный бульон; Имбирь корень; Чеснок; Лемонграсс; Паста том ям; Соус рыбный; Сахар; Лист лайма; Лук репчатый; Кокосовое молоко; Вода'),
+  D('jPoke', 'j-tempura', 'Креветки жареные темпура', 'Креветки; Кляр; Сухари панировочные'),
+
+  D('jSauce', 'j-s-spicy', 'Спайси соус (п/ф)', 'Майонез; Соус кимчи бейс; Паста тобаджан; Кунжутное масло; Соус мирин; Соевый соус; Соус шрирача'),
+  D('jSauce', 'j-s-soy', 'Соевый соус для суши (п/ф)', 'Соус мирин; Соевый соус; Сахар; Водоросли комбу; Вода'),
+  D('jSauce', 'j-s-hotunagi', 'Соус острый унаги (п/ф)', 'Соевый соус; Соус унаги; Соус шрирача; Соус терияки'),
+  D('jSauce', 'j-s-sushizu', 'Заправка для риса сушидзу (п/ф)', 'Уксус рисовый; Сахар; Соль морская; Водоросли комбу; Юдзу дрессинг'),
+  D('jSauce', 'j-s-mango', 'Соус манго (п/ф)', 'Майонез; Пюре манго; Соус сладкий чили'),
+  D('jSauce', 'j-s-yaki', 'Соус для запекания, яки (п/ф)', 'Майонез; Икра масаго оранжевая; Соус шрирача; Сыр гауда; Пармезан'),
+  D('jSauce', 'j-s-ponzu', 'Соус понзу (п/ф)', 'Соевый соус; Стружка тунца (бонито); Соус мирин; Уксус рисовый; Фреш лимона; Фреш апельсина; Фреш лайма; Кожура цитрусов', null, null,
+    [['Сколько настаивается понзу с кожурой цитрусов?', '1 день', '2 часа', '3 дня']]),
+  D('jSauce', 'j-s-nut', 'Ореховый соус для суши (п/ф)', 'Ореховый соус (основа); Соевый соус; Оливковое масло'),
+  D('jSauce', 'j-s-yuzu', 'Соус юдзу чили (п/ф)', 'Соус сладкий чили; Оливковое масло; Соус шрирача; Соевый соус; Юдзу дрессинг'),
+  D('jSauce', 'j-s-creamunagi', 'Сыр сливочный унаги (п/ф)', 'Сыр сливочный; Соус унаги'),
+  D('jSauce', 'j-s-spicyponzu', 'Соус спайси понзу (п/ф)', 'Соус понзу; Спайси соус'),
+  D('jSauce', 'j-s-jalapeno', 'Соус халапеньо (п/ф)', 'Халапеньо; Уксус рисовый; Чеснок; Соль морская; Оливковое масло; Майонез; Кинза; Шпинат молодой')
+];
+
+const uniq = a => a.filter((v, i) => a.indexOf(v) === i);
+const GRP = sec => sec[0] === 'j' ? 'j' : 'k';
+const ALLING = uniq(RECIPES.flatMap(r => r.ing));
+const INGBY = { k: uniq(RECIPES.filter(r => GRP(r.sec) === 'k').flatMap(r => r.ing)), j: uniq(RECIPES.filter(r => GRP(r.sec) === 'j').flatMap(r => r.ing)) };
+const GARN = uniq(RECIPES.flatMap(r => r.garn || []));
+const GENERIC = ['Соус', 'Лук', 'Перец', 'Сыр', 'Масло', 'Куриный', 'Куриное', 'Куриные', 'Икра', 'Заправка', 'Водоросли', 'Паста'];
+const fw = s => s.split(' ')[0];
+
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pick1(a) { return a[Math.floor(Math.random() * a.length)]; }
+function plural(n, a, b, c) { const m = n % 10, k = n % 100; return m === 1 && k !== 11 ? a : (m >= 2 && m <= 4 && (k < 12 || k > 14)) ? b : c; }
+const tog = (a, v) => a.includes(v) ? a.filter(x => x !== v) : a.concat(v);
+
+/* Лишние ингредиенты: сначала из той же кухни (суши или основная), не из блюда и не похожие по названию */
+function outsiders(r, n) {
+  const own = r.ing.concat(r.garn || []);
+  const heads = own.map(fw).filter(h => !GENERIC.includes(h));
+  const ok = x => !own.includes(x) && !heads.includes(fw(x)) && !own.some(o => o.startsWith(x) || x.startsWith(o));
+  const mine = INGBY[GRP(r.sec)];
+  return shuffle(mine.filter(ok)).concat(shuffle(ALLING.filter(x => ok(x) && !mine.includes(x)))).slice(0, n);
+}
+
+const PKEY = 'kitchen-ttk-progress-v1', QKEY = 'kitchen-ttk-quiz-v1';
+function loadJ(k) { try { const o = JSON.parse(localStorage.getItem(k) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function loadProg() { const o = loadJ(PKEY), out = {}; Object.keys(o).forEach(id => { const e = o[id]; if (e && Array.isArray(e.s)) out[id] = { s: e.s.filter(x => typeof x === 'number').slice(-3), n: Number(e.n) || e.s.length }; }); return out; }
+function loadQ() { const o = loadJ(QKEY), out = {}; Object.keys(o).forEach(id => { const e = o[id]; if (e && typeof e.n === 'number' && typeof e.c === 'number' && e.n > 0) out[id] = { c: Math.max(0, Math.min(e.c, e.n)), n: e.n }; }); return out; }
+function save() { try { localStorage.setItem(PKEY, JSON.stringify(S.prog)); localStorage.setItem(QKEY, JSON.stringify(S.qstats)); S.saveOk = true; } catch (e) { S.saveOk = false; } }
+function mastery(id) { const e = S.prog[id]; return e && e.s.length ? e.s.reduce((a, b) => a + b, 0) / e.s.length : 0; }
+function overall(list) { list = list || RECIPES; return Math.round(list.reduce((s, r) => s + mastery(r.id), 0) / list.length); }
+function record(id, pct) { const e = S.prog[id] || { s: [], n: 0 }; e.s = e.s.concat(pct).slice(-3); e.n += 1; S.prog[id] = e; save(); }
+function qacc(id) { const e = S.qstats[id]; return e && e.n ? e.c / e.n : 0; }
+function recordQuiz(id, ok) { const e = S.qstats[id] || { c: 0, n: 0 }; e.n += 1; if (ok) e.c += 1; S.qstats[id] = e; save(); }
+
+const S = { prog: loadProg(), qstats: loadQ(), saveOk: true, screen: 'start', mode: 'train', secs: new Set(Object.keys(SEC)), len: 7, qlen: 10, queue: [], i: 0, cur: null, results: [], qz: null, showList: false, confirmReset: false, backupOpen: false, msg: '', paste: '', progBefore: 0 };
+const app = document.getElementById('app');
+function pool() { return RECIPES.filter(r => S.secs.has(r.sec)); }
+function shiftLen() { const p = pool().length; return S.len === 0 ? p : Math.min(S.len, p); }
+
+function newCur(r) {
+  const f = r.f.length ? pick1(r.f) : null;
+  return { ing: [], order: [], garn: [], peeked: false, ttk: false,
+    cand: shuffle(r.ing.concat(outsiders(r, 8))),
+    stepIdx: r.steps ? shuffle(r.steps.map((_, i) => i)) : [],
+    fact: f ? { q: f[0], right: f[1], opts: shuffle(f.slice(1)) } : null, factPick: null,
+    check: 100 + Math.floor(Math.random() * 900), table: 1 + Math.floor(Math.random() * 14) };
+}
+
+function ttkCardHTML(r) {
+  return '<div class="ttkcard"><span class="label">ТТК: ' + esc(r.name) + '</span>' +
+    '<div><b>Состав:</b> ' + esc(r.ing.join(', ')) + '</div>' +
+    (r.steps ? '<div><b>Технология:</b><ol>' + r.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol></div>' : '<div class="muted">Технологии в присланных файлах нет.</div>') +
+    (r.garn ? '<div><b>Подача:</b> ' + esc(r.garn.join(', ')) + '</div>' : '') +
+    (r.f.length ? '<div><b>Температура и время:</b> ' + r.f.map(f => esc(f[0] + ' ' + f[1])).join('; ') + '</div>' : '') + '</div>';
+}
+
+/* ---------- прогресс и копия ---------- */
+function backupText() { return JSON.stringify({ v: 1, app: 'kitchen-ttk', saved: new Date().toISOString(), prog: S.prog, quiz: S.qstats }); }
+function importProgress(text) {
+  try {
+    const o = JSON.parse(String(text).trim()); let n = 0;
+    const known = id => RECIPES.some(r => r.id === id);
+    Object.keys(o.prog || {}).forEach(id => { const e = o.prog[id]; if (!known(id) || !e || !Array.isArray(e.s)) return;
+      const sc = e.s.filter(x => typeof x === 'number' && x >= 0 && x <= 100).slice(-3); if (!sc.length) return;
+      const cnt = Math.max(Number(e.n) || 0, sc.length), cur = S.prog[id]; n++; if (!cur || cnt > cur.n) S.prog[id] = { s: sc, n: cnt }; });
+    Object.keys(o.quiz || {}).forEach(id => { const e = o.quiz[id]; if (!known(id) || !e || typeof e.n !== 'number' || typeof e.c !== 'number' || e.n <= 0) return;
+      const cur = S.qstats[id]; n++; if (!cur || e.n > cur.n) S.qstats[id] = { c: Math.max(0, Math.min(e.c, e.n)), n: e.n }; });
+    if (!n) throw new Error('empty');
+    save(); S.paste = ''; S.msg = 'Копия восстановлена. Где у тебя уже больше попыток, оставлены текущие данные.';
+  } catch (e) { S.msg = 'Не удалось прочитать копию. Проверь, что вставлен весь текст.'; }
+}
+function copyBackup() {
+  const text = backupText();
+  const fail = () => { S.paste = text; S.backupOpen = true; S.msg = 'Не удалось скопировать автоматически: текст копии вставлен в поле ниже, скопируй его вручную.'; render(); };
+  try { navigator.clipboard.writeText(text).then(() => { S.msg = 'Копия скопирована. Вставь её в заметки или мессенджер.'; render(); }, fail); } catch (e) { fail(); }
+}
+function backupHTML() {
+  return '<div class="row"><button class="btn" data-a="backup" aria-pressed="' + S.backupOpen + '">' + (S.backupOpen ? 'Скрыть резервную копию' : 'Резервная копия') + '</button></div>' +
+    (S.backupOpen ? '<div class="card block" style="background:var(--paper2)"><div class="row"><button class="btn primary" data-a="copy">Скопировать копию текстом</button></div>' +
+      '<textarea id="paste-box" rows="3" placeholder="Чтобы восстановить, вставь сюда текст копии" aria-label="Текст копии прогресса">' + esc(S.paste) + '</textarea>' +
+      '<div class="row"><button class="btn" data-a="restore">Восстановить из текста</button></div></div>' : '') +
+    (S.msg ? '<p class="muted" role="status">' + esc(S.msg) + '</p>' : '');
+}
+function progressHTML() {
+  const total = overall(), done = RECIPES.filter(r => mastery(r.id) >= 90).length, tried = RECIPES.filter(r => S.prog[r.id] && S.prog[r.id].n > 0).length;
+  const qn = Object.values(S.qstats).reduce((a, e) => a + e.n, 0), qc = Object.values(S.qstats).reduce((a, e) => a + e.c, 0);
+  const secs = Object.entries(SEC).map(([k, name]) => { const p = overall(RECIPES.filter(r => r.sec === k)); return '<div class="item"><span>' + name + '</span><b class="mono">' + p + '%</b><div class="meter"><i style="width:' + p + '%"></i></div></div>'; }).join('');
+  const list = S.showList ? '<div class="list">' + RECIPES.map(r => { const m = Math.round(mastery(r.id)), n = S.prog[r.id] ? S.prog[r.id].n : 0, q = S.qstats[r.id];
+    return '<div class="item"><span>' + esc(r.name) + ' <span class="muted">· ' + (n === 0 ? 'не пробовал' : m >= 90 ? 'освоено' : 'в процессе') + (n ? ', попыток: ' + n : '') + (q ? ', опросник: ' + q.c + '/' + q.n : '') + '</span></span><b class="mono">' + m + '%</b><div class="meter"><i style="width:' + m + '%"></i></div></div>'; }).join('') + '</div>' : '';
+  const reset = S.confirmReset ? '<span>Стереть весь прогресс?</span><button class="btn primary" data-a="reset-yes">Да, стереть</button><button class="btn" data-a="reset-no">Отмена</button>' : '<button class="btn ghost" data-a="reset">Сбросить прогресс</button>';
+  return '<div class="card block"><span class="label">Выучено по всем ТТК</span>' +
+    '<div class="prog-top"><span class="pct mono">' + total + '%</span><span class="muted">Освоено ' + done + ' из ' + RECIPES.length + ' · пробовал ' + tried + '</span></div>' +
+    '<div class="meter big"><i style="width:' + total + '%"></i></div>' +
+    (qn ? '<p class="muted">Опросник: верно ' + qc + ' из ' + qn + ' (' + Math.round(qc / qn * 100) + '%)</p>' : '') +
+    '<div class="list">' + secs + '</div>' +
+    '<div class="row" style="align-items:center"><button class="btn" data-a="list" aria-pressed="' + S.showList + '">' + (S.showList ? 'Скрыть блюда' : 'Показать по блюдам') + '</button>' + reset + '</div>' + list + backupHTML() +
+    '<p class="foot">Для каждого блюда берётся среднее по трём последним попыткам, освоено от 90%. Заказы, где ты подсматривал ТТК, в прогресс не идут. Опросник считается отдельно. Прогресс хранится в этом браузере' + (S.saveOk ? '.' : '. Сейчас сохранить не удаётся.') + '</p></div>';
+}
+
+/* ---------- опросник ---------- */
+function makeQuestion(r) {
+  const types = ['ing', 'not'];
+  if (r.steps && r.steps.length >= 4) types.push('step', 'step');
+  if (r.garn) types.push('garn');
+  r.f.forEach(() => types.push('fact'));
+  const t = pick1(types), mk = (text, right, wrong) => ({ rid: r.id, text, opts: shuffle([{ label: right, ok: true }].concat(wrong.map(w => ({ label: w, ok: false })))) });
+  if (t === 'fact') { const f = pick1(r.f); return mk(f[0], f[1], [f[2], f[3]]); }
+  if (t === 'step') { const i = Math.floor(Math.random() * (r.steps.length - 1)); return mk('Что идёт сразу после шага: «' + r.steps[i] + '»?', r.steps[i + 1], shuffle(r.steps.filter((_, k) => k !== i && k !== i + 1)).slice(0, 2)); }
+  if (t === 'garn') { return mk('Что идёт на подачу и украшение?', pick1(r.garn), shuffle(GARN.filter(g => !r.garn.includes(g) && !r.ing.includes(g))).slice(0, 2)); }
+  if (t === 'not' && r.ing.length >= 2) { return mk('Чего НЕТ в составе этого блюда?', outsiders(r, 1)[0], shuffle(r.ing).slice(0, 2)); }
+  return mk('Что входит в состав этого блюда?', pick1(r.ing), outsiders(r, 2));
+}
+function startQuiz(weak) {
+  const list = weak ? shuffle(pool()).sort((a, b) => qacc(a.id) - qacc(b.id)) : shuffle(pool()), qs = [];
+  for (let i = 0; i < S.qlen; i++) qs.push(makeQuestion(list[i % list.length]));
+  S.qz = { qs, i: 0, picked: null, res: [] }; S.screen = 'quiz'; S.msg = '';
+}
+function quizStartHTML() {
+  const lens = [10, 20].map(v => '<button class="btn" data-a="qlen" data-id="' + v + '" aria-pressed="' + (S.qlen === v) + '">' + v + '</button>').join('');
+  return '<div class="card block"><span class="label">Опросник</span><p>Вопрос по блюду и три варианта ответа: состав, порядок шагов, подача, температура и время. Берутся выбранные выше разделы (блюд: ' + pool().length + ').</p>' +
+    '<div class="row" style="align-items:center"><span class="muted">Вопросов:</span>' + lens + '</div>' +
+    '<div class="row"><button class="btn primary" data-a="quiz">Начать опросник</button><button class="btn" data-a="quizweak">Опросник из слабых блюд</button></div></div>';
+}
+function quizHTML() {
+  const Q = S.qz, q = Q.qs[Q.i], r = RECIPES.find(x => x.id === q.rid), answered = Q.picked !== null, right = q.opts.findIndex(o => o.ok), letters = ['А', 'Б', 'В'];
+  const opts = q.opts.map((o, i) => { const cls = !answered ? '' : i === right ? ' right' : i === Q.picked ? ' wrong' : '', mark = !answered ? '' : i === right ? '✓' : i === Q.picked ? '✕' : '';
+    return '<button class="btn opt' + cls + '" data-a="qpick" data-id="' + i + '"><span class="ltr">' + letters[i] + '</span><span>' + esc(o.label) + '</span><span class="mark">' + mark + '</span></button>'; }).join('');
+  const ok = answered && Q.picked === right;
+  const fb = !answered ? '' : '<div class="card block" role="status"><b>' + (ok ? 'Верно.' : 'Не совсем.') + '</b>' + (ok ? '' : '<p>Правильный ответ: ' + esc(q.opts[right].label) + '.</p>') + '</div>' + (ok ? '' : ttkCardHTML(r)) +
+    '<div class="row"><button class="btn primary" data-a="qnext">' + (Q.i >= Q.qs.length - 1 ? 'Итоги' : 'Дальше') + '</button></div>';
+  return '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-a="home">Выйти в начало</button></div>' +
+    '<div class="ticket"><div class="meta"><span class="label">Опросник · вопрос ' + (Q.i + 1) + ' из ' + Q.qs.length + ' · ' + SEC[r.sec] + '</span><span class="name">' + esc(r.name) + '</span></div><span class="prog">Верно: ' + Q.res.filter(x => x.ok).length + ' из ' + Q.res.length + '</span></div>' +
+    '<h2>' + esc(q.text) + '</h2><div class="opts">' + opts + '</div>' + fb;
+}
+function quizEndHTML() {
+  const Q = S.qz, n = Q.res.length, c = Q.res.filter(x => x.ok).length, pct = Math.round(c / n * 100), missed = Q.res.filter(x => !x.ok);
+  const msg = pct >= 90 ? 'Отлично.' : pct >= 70 ? 'Хорошо, осталось подтянуть мелочи.' : 'Повтори ТТК и пройди опросник ещё раз.';
+  return '<div class="verdict"><span class="pct mono">' + pct + '%</span><div><span class="label">Опросник · верно ' + c + ' из ' + n + '</span><h2>' + msg + '</h2></div></div>' +
+    (missed.length ? '<div class="list">' + missed.map(x => '<div class="item"><span>' + esc(x.name) + '</span><b class="s-bad">✕</b><span class="muted" style="grid-column:1/-1">' + esc(x.q) + ' Правильно: ' + esc(x.right) + '</span></div>').join('') + '</div>' : '<p class="muted">Ошибок нет.</p>') +
+    '<div class="row"><button class="btn primary" data-a="quiz">Ещё раз</button><button class="btn" data-a="quizweak">Из слабых блюд</button><button class="btn ghost" data-a="home">В начало</button></div>';
+}
+
+/* ---------- смена ---------- */
+function startHTML() {
+  const p = pool(), n = shiftLen();
+  const secBtns = Object.entries(SEC).map(([k, name]) => { const cnt = RECIPES.filter(r => r.sec === k).length;
+    return '<button class="btn" data-a="sec" data-id="' + k + '" aria-pressed="' + S.secs.has(k) + '"><b>' + name + '</b><span>' + cnt + ' ' + plural(cnt, 'карточка', 'карточки', 'карточек') + '</span></button>'; }).join('');
+  const lenBtns = [7, 15, 0].map(v => '<button class="btn" data-a="len" data-id="' + v + '" aria-pressed="' + (S.len === v) + '">' + (v === 0 ? 'Все (' + p.length + ')' : v) + '</button>').join('');
+  return '<div class="hero"><span class="label">Тренажёр кухонной смены</span><h1>Кухня по ТТК</h1>' +
+    '<p>Принимай заказы и собирай блюда по техкартам: состав, порядок шагов, подача, температура и время. После каждого заказа игра сверяет твою сборку с ТТК. Граммовки не проверяются.</p></div>' +
+    progressHTML() +
+    '<div class="block"><span class="label">Режим</span><div class="modes">' +
+    '<button class="btn" data-a="mode" data-id="train" aria-pressed="' + (S.mode === 'train') + '"><b>Учебный</b><span>Можно подсмотреть ТТК во время заказа</span></button>' +
+    '<button class="btn" data-a="mode" data-id="exam" aria-pressed="' + (S.mode === 'exam') + '"><b>Экзамен</b><span>Всё по памяти, подсказок нет</span></button></div></div>' +
+    '<div class="block"><span class="label">Разделы ТТК</span><div class="modes">' + secBtns + '</div></div>' +
+    '<div class="block"><span class="label">Заказов за смену</span><div class="row">' + lenBtns + '</div></div>' +
+    '<div class="row"><button class="btn primary" data-a="start">Начать смену: ' + n + ' ' + plural(n, 'заказ', 'заказа', 'заказов') + '</button><button class="btn" data-a="weakshift">Смена из слабых блюд</button></div>' +
+    quizStartHTML() +
+    '<div class="card block"><span class="label">В смене возможны</span><div class="menu">' + p.map(r => '<span>' + esc(r.name) + '</span>').join('') + '</div></div>' +
+    '<p class="foot">Технология, подача, температура и время есть только в разделе «Город 812»: они взяты из листов «ХЦ подсказки» и «Гц подсказки». В остальных разделах проверяется только состав, потому что в присланных файлах другого нет.</p>';
+}
+function orderHTML() {
+  const r = S.queue[S.i], c = S.cur;
+  const ingB = c.cand.map((n, i) => '<button class="btn" data-a="ing" data-id="' + i + '" aria-pressed="' + c.ing.includes(n) + '">' + esc(n) + '</button>').join('');
+  const stepB = c.stepIdx.map(i => { const p = c.order.indexOf(i);
+    return '<button class="btn opt" data-a="step" data-id="' + i + '" aria-pressed="' + (p >= 0) + '"><span class="ltr">' + (p >= 0 ? p + 1 : '·') + '</span><span>' + esc(r.steps[i]) + '</span><span></span></button>'; }).join('');
+  const garnB = GARN.map((n, i) => '<button class="btn" data-a="garn" data-id="' + i + '" aria-pressed="' + c.garn.includes(n) + '">' + esc(n) + '</button>').join('');
+  const factB = c.fact ? c.fact.opts.map((o, i) => '<button class="btn" data-a="fact" data-id="' + i + '" aria-pressed="' + (c.factPick === o) + '">' + esc(o) + '</button>').join('') : '';
+  return '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-a="home">Выйти в начало</button></div>' +
+    '<div class="ticket"><div class="meta"><span class="label">Чек №' + c.check + ' · Стол ' + c.table + ' · ' + SEC[r.sec] + '</span><span class="name">' + esc(r.name) + '</span></div>' +
+    '<div class="row" style="align-items:center"><span class="prog">Заказ ' + (S.i + 1) + ' из ' + S.queue.length + '</span>' +
+    (S.mode === 'train' ? '<button class="btn ghost" data-a="ttk" aria-pressed="' + c.ttk + '">' + (c.ttk ? 'Скрыть ТТК' : 'Подсмотреть ТТК') + '</button>' : '') + '</div></div>' +
+    (S.mode === 'train' && c.ttk ? ttkCardHTML(r) : '') +
+    '<div class="build"><div class="steps">' +
+    '<div class="step"><span class="label">Состав: отметь всё, что идёт в блюдо</span><div class="row">' + ingB + '</div></div>' +
+    (r.steps ? '<div class="step"><span class="label">Технология: нажимай шаги по порядку</span><p class="muted">Повторное нажатие снимает шаг.</p><div class="opts">' + stepB + '</div></div>' : '') +
+    (r.garn ? '<div class="step"><span class="label">Подача и украшение</span><div class="row">' + garnB + '</div></div>' : '') +
+    (c.fact ? '<div class="step"><span class="label">Температура и время</span><p>' + esc(c.fact.q) + '</p><div class="row">' + factB + '</div></div>' : '') +
+    '</div><aside class="panel card"><span class="label">Твоя сборка</span>' +
+    '<div class="stat"><span>Ингредиентов</span><b>' + c.ing.length + '</b></div>' +
+    (r.steps ? '<div class="stat"><span>Шагов расставлено</span><b>' + c.order.length + ' из ' + r.steps.length + '</b></div>' : '') +
+    (r.garn ? '<div class="stat"><span>Подача</span><b>' + (c.garn.length ? esc(c.garn.join(', ')) : 'не выбрана') + '</b></div>' : '') +
+    (c.fact ? '<div class="stat"><span>Ответ</span><b>' + (c.factPick ? esc(c.factPick) : 'нет') + '</b></div>' : '') +
+    '<button class="btn primary" data-a="serve">Отдать на раздачу</button></aside></div>';
+}
+function evaluate(r, c) {
+  const rows = []; let got = 0, total = 0, pen = 0;
+  r.ing.forEach(n => { total++; const ok = c.ing.includes(n); if (ok) got++; rows.push({ k: n, y: ok ? 'добавлено' : 'нет', t: 'в составе', st: ok ? 'ok' : 'bad' }); });
+  c.ing.filter(n => !r.ing.includes(n)).forEach(n => { pen++; rows.push({ k: n, y: 'добавлено', t: 'не нужно', st: 'extra' }); });
+  if (r.steps) r.steps.forEach((s, i) => { total++; const y = c.order[i], ok = y === i; if (ok) got++; rows.push({ k: 'Шаг ' + (i + 1), y: y === undefined ? 'не выбран' : r.steps[y], t: s, st: ok ? 'ok' : 'bad' }); });
+  if (r.garn) { total++; const same = c.garn.slice().sort().join('|') === r.garn.slice().sort().join('|'); if (same) got++; rows.push({ k: 'Подача', y: c.garn.length ? c.garn.join(', ') : 'нет', t: r.garn.join(', '), st: same ? 'ok' : 'bad' }); }
+  if (c.fact) { total++; const ok = c.factPick === c.fact.right; if (ok) got++; rows.push({ k: c.fact.q, y: c.factPick || 'нет ответа', t: c.fact.right, st: ok ? 'ok' : 'bad' }); }
+  return { r, pct: Math.round(Math.max(0, got - pen) / total * 100), rows };
+}
+const ST = { ok: '✓ верно', bad: '✕ мимо', extra: '✕ лишнее' };
+function resultHTML() {
+  const res = S.results[S.results.length - 1], last = S.i >= S.queue.length - 1;
+  const verdict = res.pct >= 95 ? 'Чисто. Блюдо уходит в зал.' : res.pct >= 70 ? 'Почти. Сверься с ТТК.' : 'Переделать. Смотри разбор ниже.';
+  const body = res.rows.map(x => '<tr><td>' + esc(x.k) + '</td><td>' + esc(x.y) + '</td><td>' + esc(x.t) + '</td><td class="st s-' + x.st + '">' + ST[x.st] + '</td></tr>').join('');
+  return '<div class="verdict"><span class="pct mono">' + res.pct + '%</span><div><span class="label">' + esc(res.r.name) + '</span><h2>' + verdict + '</h2></div></div>' +
+    '<p class="muted">' + (res.counted ? 'Учтено в общем прогрессе: выучено ' + overall() + '%.' : 'Ты подсматривал ТТК, поэтому этот заказ не влияет на общий прогресс.') + '</p>' +
+    '<div class="tablewrap"><table><thead><tr><th>Что</th><th>У тебя</th><th>По ТТК</th><th>Итог</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="row"><button class="btn primary" data-a="next">' + (last ? 'Итоги смены' : 'Следующий заказ') + '</button></div>';
+}
+function finalHTML() {
+  const avg = Math.round(S.results.reduce((s, r) => s + r.pct, 0) / S.results.length), weak = S.results.filter(r => r.pct < 100), now = overall(), before = S.progBefore;
+  const msg = avg >= 95 ? 'Можно ставить на линию.' : avg >= 80 ? 'Хорошо, осталось доточить детали.' : 'Повтори ТТК и пройди смену ещё раз.';
+  return '<div class="verdict"><span class="pct mono">' + avg + '%</span><div><span class="label">Итог смены · ' + (S.mode === 'exam' ? 'экзамен' : 'учебный режим') + '</span><h2>' + msg + '</h2></div></div>' +
+    '<div class="card block"><span class="label">Выучено по всем ТТК</span><div class="prog-top"><span class="pct mono">' + now + '%</span><span class="muted">' + (now > before ? 'было ' + before + '%, плюс ' + (now - before) : now < before ? 'было ' + before + '%' : 'без изменений') + '</span></div><div class="meter big"><i style="width:' + now + '%"></i></div></div>' +
+    '<div class="list">' + S.results.map(r => '<div class="item"><span>' + esc(r.r.name) + '</span><b class="mono">' + r.pct + '%</b><div class="meter"><i style="width:' + r.pct + '%"></i></div></div>').join('') + '</div>' +
+    '<div class="row"><button class="btn primary" data-a="start">Новая смена</button>' + (weak.length ? '<button class="btn" data-a="weak">Повторить слабые: ' + weak.length + '</button>' : '') + '<button class="btn ghost" data-a="home">В начало</button></div>';
+}
+
+function screenHTML() { return S.screen === 'start' ? startHTML() : S.screen === 'order' ? orderHTML() : S.screen === 'result' ? resultHTML() : S.screen === 'quiz' ? quizHTML() : S.screen === 'quizend' ? quizEndHTML() : finalHTML(); }
+function render() {
+  const ae = document.activeElement, keep = ae && ae.dataset && ae.dataset.a ? { a: ae.dataset.a, id: ae.dataset.id } : null;
+  app.innerHTML = screenHTML();
+  if (keep) { const el = app.querySelector('[data-a="' + keep.a + '"]' + (keep.id !== undefined ? '[data-id="' + keep.id + '"]' : '')); if (el) el.focus({ preventScroll: true }); }
+}
+function begin(queue) { if (!queue.length) return; S.queue = queue; S.i = 0; S.results = []; S.cur = newCur(queue[0]); S.screen = 'order'; S.progBefore = overall(); S.msg = ''; }
+
+function act(a, id) {
+  const c = S.cur, r = S.queue[S.i]; let jump = false;
+  switch (a) {
+    case 'mode': S.mode = id; break;
+    case 'sec': if (S.secs.has(id)) { if (S.secs.size > 1) S.secs.delete(id); } else S.secs.add(id); break;
+    case 'len': S.len = Number(id); break;
+    case 'start': begin(shuffle(pool()).slice(0, shiftLen())); jump = true; break;
+    case 'weakshift': begin(shuffle(pool()).sort((x, y) => mastery(x.id) - mastery(y.id)).slice(0, shiftLen())); jump = true; break;
+    case 'weak': begin(shuffle(S.results.filter(x => x.pct < 100).map(x => x.r))); jump = true; break;
+    case 'home': S.screen = 'start'; S.msg = ''; jump = true; break;
+    case 'list': S.showList = !S.showList; break;
+    case 'reset': S.confirmReset = true; break;
+    case 'reset-no': S.confirmReset = false; break;
+    case 'reset-yes': S.prog = {}; S.qstats = {}; save(); S.confirmReset = false; break;
+    case 'backup': S.backupOpen = !S.backupOpen; break;
+    case 'copy': copyBackup(); return;
+    case 'restore': importProgress(S.paste || ''); break;
+    case 'qlen': S.qlen = Number(id); break;
+    case 'quiz': startQuiz(false); jump = true; break;
+    case 'quizweak': startQuiz(true); jump = true; break;
+    case 'qpick': { const Q = S.qz; if (!Q || Q.picked !== null) return; const q = Q.qs[Q.i], i = Number(id), ok = q.opts[i].ok;
+      Q.picked = i; recordQuiz(q.rid, ok); Q.res.push({ ok, name: RECIPES.find(x => x.id === q.rid).name, q: q.text, right: q.opts.find(o => o.ok).label }); break; }
+    case 'qnext': { const Q = S.qz; if (!Q || Q.picked === null) return; if (Q.i >= Q.qs.length - 1) S.screen = 'quizend'; else { Q.i++; Q.picked = null; } jump = true; break; }
+    case 'ing': c.ing = tog(c.ing, c.cand[Number(id)]); break;
+    case 'step': c.order = tog(c.order, Number(id)); break;
+    case 'garn': c.garn = tog(c.garn, GARN[Number(id)]); break;
+    case 'fact': c.factPick = c.fact.opts[Number(id)]; break;
+    case 'ttk': c.ttk = !c.ttk; if (c.ttk) c.peeked = true; break;
+    case 'serve': { const res = evaluate(r, c); res.counted = S.mode === 'exam' || !c.peeked; if (res.counted) record(r.id, res.pct); S.results.push(res); S.screen = 'result'; jump = true; break; }
+    case 'next': if (S.i >= S.queue.length - 1) S.screen = 'final'; else { S.i++; S.cur = newCur(S.queue[S.i]); S.screen = 'order'; } jump = true; break;
+    default: return;
+  }
+  const y = window.scrollY; render(); window.scrollTo(0, jump ? 0 : y);
+  if (a === 'qpick') { const el = app.querySelector('[data-a="qnext"]'); if (el) el.focus(); }
+}
+app.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a, b.dataset.id); });
+app.addEventListener('input', e => { if (e.target.id === 'paste-box') S.paste = e.target.value; });
+render();
+</script>
+</body></html>
